@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yash Belkhedkar | Portfolio</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+    html{scroll-behavior:smooth}
+    body{background:#0b0f14;color:#e6e6e6;line-height:1.6}
+    .container{width:min(1100px,92%);margin:auto}
+
+    /* Navbar */
+    .header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(11,15,20,.9);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{font-size:22px;font-weight:800;letter-spacing:.5px}
+    .logo span{color:#5eead4}
+    nav ul{display:flex;list-style:none;gap:18px}
+    nav a{
+      text-decoration:none;color:#c9c9c9;font-size:14px;
+      padding:8px 10px;border-radius:10px
+    }
+    nav a:hover,nav a.active{background:rgba(94,234,212,.12);color:#5eead4}
+    .menu-btn{display:none;font-size:22px;background:transparent;color:white;border:0;cursor:pointer}
+
+    /* Buttons */
+    .btn{
+      text-decoration:none;display:inline-block;
+      padding:10px 14px;border-radius:12px;
+      font-weight:700;font-size:14px;border:1px solid transparent
+    }
+    .btn.primary{background:#5eead4;color:#071114}
+    .btn.primary:hover{filter:brightness(.95)}
+    .btn.ghost{
+      background:transparent;border:1px solid rgba(255,255,255,.16);color:#e6e6e6
+    }
+    .btn.ghost:hover{border-color:#5eead4}
+
+    /* Layout Sections */
+    .section{padding:60px 0}
+    .section.alt{
+      background:rgba(255,255,255,.03);
+      border-top:1px solid rgba(255,255,255,.06);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .section h2{font-size:28px;margin-bottom:16px}
+    .muted{color:#9aa7b2}
+    .small{font-size:13px}
+
+    /* Hero */
+    .hero{padding:70px 0 40px}
+    .hero-grid{display:grid;gap:25px;grid-template-columns:1.4fr 1fr;align-items:start}
+    .hero-text h1{font-size:44px;margin-bottom:10px}
+    .subtitle{color:#9aa7b2;margin-bottom:16px}
+    .chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 22px}
+    .chips span{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      padding:7px 10px;border-radius:999px;font-size:13px
+    }
+    .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .links{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+    .links a{color:#c9c9c9;text-decoration:none;font-size:14px}
+    .links a:hover{color:#5eead4}
+
+    .hero-card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;padding:18px
+    }
+    .hero-card h3{margin-bottom:10px}
+    .hero-card ul{margin-left:18px;color:#cfd7de}
+
+    /* Cards */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;padding:18px
+    }
+
+    /* Timeline */
+    .timeline{display:grid;gap:18px;margin-top:18px}
+    .t-item{
+      padding:18px;border-radius:18px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.08)
+    }
+    .t-title{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .t-title span{color:#9aa7b2;font-size:13px}
+    .t-item ul{margin-left:18px}
+
+    /* Skills */
+    .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:18px}
+    .skill-box{
+      border-radius:18px;padding:18px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.08)
+    }
+    .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .tags span{
+      font-size:13px;padding:7px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.06)
+    }
+
+    /* Projects */
+    .project-grid{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(3,1fr)}
+    .project{
+      padding:18px;border-radius:18px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08)
+    }
+
+    /* List Card */
+    .list-card{
+      padding:18px;border-radius:18px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.08)
+    }
+    .list-card ul{margin-left:18px}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+    .contact-card,.contact-form{
+      padding:18px;border-radius:18px;
+      background:rgba(0,0,0,.25);
+      border:1px solid rgba(255,255,255,.08)
+    }
+    .contact-form input,.contact-form textarea{
+      width:100%;margin-top:10px;padding:10px 12px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:12px;color:white;outline:none
+    }
+
+    .profile-wrap{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-bottom: 16px;
+}
+
+.profile-pic{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(94,234,212,.8);
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+  background: rgba(255,255,255,.06);
+}
+
+.profile-initials{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:800;
+  font-size:24px;
+  letter-spacing:1px;
+  color:#071114;
+  background:#5eead4;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+.edu-grid{
+  display:grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap:14px;
+  margin-top:18px;
+}
+
+.edu-timeline{
+  display:grid;
+  gap:14px;
+}
+
+.edu-item{
+  position:relative;
+  padding:18px 18px 18px 18px;
+  border-radius:18px;
+  background:rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.08);
+  overflow:hidden;
+}
+
+.edu-item::before{
+  content:"";
+  position:absolute;
+  left:0; top:0; bottom:0;
+  width:4px;
+  background:#5eead4;
+  opacity:.8;
+}
+
+.edu-top{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+
+.edu-degree{
+  font-weight:800;
+  font-size:16px;
+}
+
+.edu-inst{
+  font-weight:700;
+  color:#cfd7de;
+  margin-top:4px;
+}
+
+.edu-meta{
+  font-size:13px;
+  color:#9aa7b2;
+}
+
+.edu-badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+
+.edu-badges span{
+  font-size:13px;
+  padding:7px 10px;
+  border-radius:999px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.06);
+}
+
+.contact-mini{
+  border-radius:18px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.05);
+}
+
+.contact-mini h3{
+  margin-bottom:10px;
+}
+
+.contact-mini a{
+  color:#c9c9c9;
+  text-decoration:none;
+  display:block;
+  padding:8px 10px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(0,0,0,.25);
+  margin-top:10px;
+}
+
+.contact-mini a:hover{
+  border-color:#5eead4;
+  color:#5eead4;
+}
+
+@media (max-width: 900px){
+  .edu-grid{grid-template-columns:1fr}
+}
+
+    /* Footer */
+    .footer{
+      padding:18px 0;border-top:1px solid rgba(255,255,255,.08);
+      text-align:center;color:#9aa7b2
+    }
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .project-grid{grid-template-columns:1fr}
+      .skills-grid{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+
+      nav ul{
+        display:none;position:absolute;top:62px;right:4%;
+        flex-direction:column;background:rgba(11,15,20,.98);
+        border:1px solid rgba(255,255,255,.1);
+        padding:14px;border-radius:16px;width:220px
+      }
+      nav ul.show{display:flex}
+      .menu-btn{display:block}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header class="header">
+    <div class="container nav">
+      <div class="logo">Yash<span>.</span></div>
+
+      <nav>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <div class="profile-wrap">
+
+  <!-- Option A: Real Photo -->
+  <!-- Put your image in same folder and rename as: profile.jpg -->
+  <img class="profile-pic" src="profile.jpg" alt="Yash Belkhedkar Profile Photo"
+       onerror="this.style.display='none'; document.getElementById('initials').style.display='flex';">
+
+  <!-- Option B: Initials (fallback) -->
+  <div class="profile-initials" id="initials" style="display:none;">YB</div>
+
+  <div>
+    <h1 style="margin:0;">Yash Belkhedkar</h1>
+    <p class="subtitle" style="margin-top:6px;">
+      Aspiring Business Professional | Technologically Proficient | Analytical
+    </p>
+  </div>
+</div>
+
+        <p class="subtitle">
+          Aspiring Business Professional | Technologically Proficient | Analytical
+        </p>
+
+        <div class="chips">
+          <span>MBA @ IIT ISM Dhanbad</span>
+          <span>Product Management</span>
+          <span>MEAN Stack</span>
+          <span>Analytics</span>
+        </div>
+
+        <div class="hero-btns">
+          <a class="btn primary" href="#contact">Hire / Connect</a>
+          <!-- Replace with your resume file name -->
+          <a class="btn ghost" href="YASH_MBA_RESUME_3.pdf" download>Download Resume</a>
+        </div>
+
+        <div class="links">
+          <a href="mailto:yashbbelkhedkar3@gmail.com">📩 yashbbelkhedkar3@gmail.com</a>
+          <a href="tel:+919552379448">📞 +91-9552379448</a>
+          <a target="_blank" rel="noopener" href="https://linkedin.com/in/yash-belkhedkar">🔗 linkedin.com/in/yash-belkhedkar</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Quick Summary</h3>
+        <ul>
+          <li>Product Mgmt Intern @ CEAT Tyres (Taabi Mobility)</li>
+          <li>Software Engineer @ Routerabbit Inc (Oct 2021 – Jun 2024)</li>
+          <li>Tech Trainee @ Synoriq</li>
+          <li>Machine Learning Intern @ Experthub</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2>About Me</h2>
+      <p class="muted">
+        I am an MBA (Core) student at IIT (ISM) Dhanbad with strong software engineering experience and hands-on product
+        internship exposure. I like building user-focused products, writing clear PRDs, doing competitor analysis,
+        and creating dashboards using analytics.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Current Focus</h3>
+          <p>Product Management • Marketing • Human Resource • Business Analytics </p>
+        </div>
+        <div class="card">
+          <h3>Strong Background</h3>
+          <p>MEAN Stack Development (Angular + NodeJS + MongoDB + REST APIs)</p>
+        </div>
+        <div class="card">
+          <h3>Strengths</h3>
+          <p>Critical Thinking • Leadership • Teamwork • Problem Solving</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section alt">
+    <div class="container">
+      <h2>Experience</h2>
+
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-title">
+            <h3>CEAT Tyres (Taabi Mobility) — Product Management Intern</h3>
+            <span>May 2025 – Jul 2025 | Mumbai, Maharashtra</span>
+          </div>
+          <ul>
+            <li>Worked in video telematics & fleet management products</li>
+            <li>Collected requirements, wrote documents, created wireframes</li>
+            <li>Coordinated with dev, testing, UI/UX, sales & marketing teams</li>
+            <li>Competitor analysis to identify feature gaps and improvements</li>
+            <li><b>Key Projects:</b> Video Telematics Solution, Cold Chain Sensor Integration, Action Dashboard</li>
+          </ul>
+        </div>
+
+        <div class="t-item">
+          <div class="t-title">
+            <h3>Routerabbit Inc (Vantage Systech Pvt Ltd) — Software Engineer</h3>
+            <span>Oct 2021 – Jun 2024 | Pune, Maharashtra</span>
+          </div>
+          <ul>
+            <li>MEAN Stack Developer (Angular focused)</li>
+            <li>Built and deployed web apps using NodeJS, Angular, MongoDB</li>
+            <li>Integrated REST APIs for features and system performance</li>
+            <li>Worked with ML models using Python (accuracy improvements)</li>
+            <li>Mentored juniors & delivered in Agile environment</li>
+            <li><b>Key Projects:</b> Smart Traffic, Smart Face, Codezinger</li>
+          </ul>
+        </div>
+
+        <div class="t-item">
+          <div class="t-title">
+            <h3>Synoriq — Tech Trainee</h3>
+            <span>Jul 2021 – Sep 2021 | Jaipur, Rajasthan</span>
+          </div>
+          <ul>
+            <li>Backend development using Java Spring Boot</li>
+            <li>API building + cronjobs for scheduled tasks</li>
+            <li>UI designs using Ionic framework</li>
+            <li><b>Key Project:</b> Quick Payroll (API + frontend design)</li>
+          </ul>
+        </div>
+
+        <div class="t-item">
+          <div class="t-title">
+            <h3>Experthub — Machine Learning Intern</h3>
+            <span>Dec 2019 – Jan 2020 | Pune, Maharashtra</span>
+          </div>
+          <ul>
+            <li>Worked on Deep Learning fundamentals</li>
+            <li><b>Key Project:</b> Image Compression using CNN</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Education -->
+<section id="education" class="section">
+  <div class="container">
+    <h2>Education</h2>
+    <p class="muted">Academic foundation in management + computer science with strong analytical and technical base.</p>
+
+    <div class="edu-grid">
+      <!-- Left: Education timeline -->
+      <div class="edu-timeline">
+
+        <div class="edu-item">
+          <div class="edu-top">
+            <div>
+              <div class="edu-degree">MBA (Core)</div>
+              <div class="edu-inst">Indian Institute of Technology (ISM), Dhanbad</div>
+            </div>
+            <div class="edu-meta">Jul 2024 – Present</div>
+          </div>
+
+          <div class="edu-badges">
+            <span>Financial Accounting</span>
+            <span>Managerial Economics</span>
+            <span>Operation Research</span>
+            <span>Organizational Behaviour</span>
+            <span>Human Ressource Management</span>
+		<span>Marketing Management</span>
+          </div>
+        </div>
+
+        <div class="edu-item">
+          <div class="edu-top">
+            <div>
+              <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+              <div class="edu-inst">National Institute of Technology, Srinagar</div>
+            </div>
+            <div class="edu-meta">Jul 2017 – Jul 2021</div>
+          </div>
+
+          <div class="edu-badges">
+            <span>Data Structures (C++)</span>
+            <span>Algorithm </span>
+            <span>DBMS</span>
+            <span>Operating Systems</span>
+            <span>Cloud Computing</span>
+	    <span>Computer Network</span>
+            <span>OOP</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Skills -->
+  <section id="skills" class="section alt">
+    <div class="container">
+      <h2>Skills</h2>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Programming Languages</h3>
+          <div class="tags">
+            <span>C</span><span>C++</span><span>Python</span><span>JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Tools</h3>
+          <div class="tags">
+            <span>Excel</span><span>Power BI</span><span>Figma</span><span>Jira</span><span>Balsamiq</span><span>Canva</span>
+            <span>MS Word</span><span>MS PowerPoint</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Other Technical</h3>
+          <div class="tags">
+            <span>MEAN Stack (Basics)</span><span>Angular</span><span>NodeJS</span><span>MongoDB</span>
+            <span>REST API</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Soft Skills</h3>
+          <div class="tags">
+            <span>Teamwork</span><span>Adaptability</span><span>Time Management</span>
+            <span>Problem Solving</span><span>Analytical</span><span>Leadership</span>
+            <span>People Management</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2>Projects</h2>
+
+      <div class="project-grid">
+        <div class="project">
+          <h3>Video Telematics Solution</h3>
+          <p class="muted">Analytics dashboard, snapshot feature, insight report, safety dashboard, voice language integration, accuracy benchmarking.</p>
+        </div>
+        <div class="project">
+          <h3>Cold Chain Sensor Integration</h3>
+          <p class="muted">Dashboards to track temperature & humidity for refrigerated vehicles with alerts for issues.</p>
+        </div>
+        <div class="project">
+          <h3>Action Dashboard</h3>
+          <p class="muted">Tool for monitoring vehicle issues, tracking trends, and generating reports.</p>
+        </div>
+        <div class="project">
+          <h3>Smart Traffic</h3>
+          <p class="muted">Integrated TROCR + YOLO for real-time vehicle detection & tracking with scalable database + UI/UX contribution.</p>
+        </div>
+        <div class="project">
+          <h3>Smart Face</h3>
+          <p class="muted">Facial recognition access control system using FaceNet, OpenCV & Scikit-learn + frontend contribution.</p>
+        </div>
+        <div class="project">
+          <h3>Codezinger</h3>
+          <p class="muted">Certification generation & class metrics on cloud platform using RabbitMQ, Redis, Docker, Digital Ocean.</p>
+        </div>
+        <div class="project">
+          <h3>Quick Payroll</h3>
+          <p class="muted">Automated payroll management mobile app (API building + frontend design).</p>
+        </div>
+        <div class="project">
+          <h3>Image Compression (CNN)</h3>
+          <p class="muted">Reduced image size using CNN model and enabled downloading optimized outputs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" class="section alt">
+    <div class="container">
+      <h2>Achievements & Certifications</h2>
+
+      <div class="list-card">
+        <ul>
+          <li>🥈 2nd place — Code Keeda at Techvaganza, NIT Srinagar (2019)</li>
+          <li>✅ KPMG Lean Six Sigma Certification (2024)</li>
+          <li>💻 Strong rankings on Leetcode, Hackerrank, GeeksforGeeks</li>
+          <li>🛡 Participated in RHCSA & CEH exams (2018)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social -->
+  <section class="section">
+    <div class="container">
+      <h2>Social Engagement</h2>
+      <div class="list-card">
+        <p>
+          <b>Fast Forward India:</b> Volunteering to teach underprivileged students and organize blood donation initiatives.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section alt">
+    <div class="container">
+      <h2>Contact</h2>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Let’s Connect</h3>
+ 
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="mailto:yashbbelkhedkar3@gmail.com">Email Me</a>
+     
+            <a class="btn ghost" target="_blank" rel="noopener" href="https://linkedin.com/in/yash-belkhedkar">LinkedIn</a>
+          </div>
+
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Quick Message</h3>
+          <input id="name" type="text" placeholder="Your Name" required />
+          <input id="email" type="email" placeholder="Your Email" required />
+          <textarea id="message" rows="5" placeholder="Your Message..." required></textarea>
+          <button class="btn primary" type="submit">Send</button>
+          <p class="muted small" id="formStatus"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© <span id="year"></span> Yash Belkhedkar | Built with HTML + CSS + JS</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+    });
+
+    // Active nav on scroll
+    const sections = document.querySelectorAll("section[id]");
+    const navAnchors = document.querySelectorAll(".nav-links a");
+
+    function activateNav() {
+      let scrollY = window.pageYOffset;
+
+      sections.forEach((sec) => {
+        const sectionTop = sec.offsetTop - 120;
+        const sectionHeight = sec.offsetHeight;
+        const sectionId = sec.getAttribute("id");
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          navAnchors.forEach((a) => a.classList.remove("active"));
+          const activeLink = document.querySelector(`.nav-links a[href="#${sectionId}"]`);
+          if (activeLink) activeLink.classList.add("active");
+        }
+      });
+    }
+
+    window.addEventListener("scroll", activateNav);
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Contact form demo
+    const form = document.getElementById("contactForm");
+    const statusText = document.getElementById("formStatus");
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        statusText.textContent = "Please fill all fields.";
+        return;
+      }
+
+      statusText.textContent = "✅ Message saved locally (demo).";
+
+      localStorage.setItem(
+        "portfolio_message",
+        JSON.stringify({ name, email, message, time: new Date().toISOString() })
+      );
+
+      form.reset();
+    });
+  </script>
+</body>
+</html>
